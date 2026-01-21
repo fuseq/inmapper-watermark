@@ -1,0 +1,585 @@
+/* ===================================
+   CSS VARIABLES
+   =================================== */
+:root {
+    --color-primary: #1a73e8;
+    --color-primary-dark: #1557b0;
+    --color-warning: #ea4335;
+    --color-warning-light: #fce8e6;
+    --color-success: #34a853;
+    --color-overlay: rgba(65, 55, 35, 0.65);
+    --color-text-dark: #202124;
+    --color-text-medium: #5f6368;
+    --color-text-light: #80868b;
+    --color-border: #dadce0;
+    --color-bg-card: #ffffff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg: 0 20px 40px rgba(0,0,0,0.15), 0 10px 20px rgba(0,0,0,0.1);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+/* ===================================
+   RESET & BASE
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ===================================
+   IFRAME (BACKGROUND MAP)
+   =================================== */
+#mapFrame {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 1;
+    filter: grayscale(20%);
+}
+
+/* ===================================
+   COLOR OVERLAY
+   =================================== */
+.color-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-overlay);
+    pointer-events: none;
+    z-index: 5;
+    mix-blend-mode: multiply;
+}
+
+/* ===================================
+   WATERMARK - DYNAMIC GRID LAYOUT
+   =================================== */
+.watermark-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    display: grid;
+}
+
+.grid-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.5px solid rgba(255, 255, 255, 0.05);
+}
+
+.grid-cell span {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.5px;
+    user-select: none;
+    white-space: nowrap;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ===================================
+   INTERACTION BLOCKER
+   =================================== */
+.interaction-blocker {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 50;
+    cursor: pointer;
+}
+
+/* ===================================
+   LICENSE MODAL
+   =================================== */
+.license-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.license-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.modal-container {
+    position: relative;
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    max-width: 520px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(20px) scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.license-modal.active .modal-container {
+    transform: translateY(0) scale(1);
+}
+
+/* Modal Header */
+.modal-header {
+    background: linear-gradient(135deg, #fef7e0 0%, #fdedc8 100%);
+    padding: 32px 28px;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modal-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--color-warning) 0%, #d93025 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 4px 12px rgba(234, 67, 53, 0.3);
+}
+
+.modal-icon svg {
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+.modal-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: 8px;
+}
+
+.modal-subtitle {
+    font-size: 14px;
+    color: var(--color-text-medium);
+    line-height: 1.5;
+}
+
+/* Modal Body */
+.modal-body {
+    padding: 24px 28px;
+}
+
+.info-card {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+}
+
+.info-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.info-icon.warning {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+}
+
+.info-icon.action {
+    background: #e8f0fe;
+    color: var(--color-primary);
+}
+
+.info-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.info-content h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 4px;
+}
+
+.info-content p {
+    font-size: 13px;
+    color: var(--color-text-medium);
+    line-height: 1.5;
+}
+
+/* Contact Section */
+.contact-section {
+    margin-top: 24px;
+}
+
+.contact-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.contact-title svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary);
+}
+
+.contact-card {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f0f7ff 0%, #e8f0fe 100%);
+    border: 1px solid #d2e3fc;
+    border-radius: var(--radius-md);
+}
+
+.contact-logo {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+}
+
+.contact-details h5 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 10px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--color-text-medium);
+    margin-bottom: 6px;
+}
+
+.contact-item:last-child {
+    margin-bottom: 0;
+}
+
+.contact-item svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+/* Modal Footer */
+.modal-footer {
+    display: flex;
+    gap: 12px;
+    padding: 20px 28px;
+    border-top: 1px solid var(--color-border);
+    background: #fafafa;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.btn-secondary,
+.btn-primary {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    border: none;
+    font-family: inherit;
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--color-text-medium);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background: #f1f3f4;
+    color: var(--color-text-dark);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-primary svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ===================================
+   LOGO BADGE
+   =================================== */
+.logo-badge {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 600;
+    color: rgba(70, 60, 50, 0.7);
+    letter-spacing: -0.5px;
+    text-shadow: 
+        1px 1px 2px rgba(255, 255, 255, 0.8),
+        -1px -1px 1px rgba(0, 0, 0, 0.1);
+}
+
+/* ===================================
+   RESPONSIVE
+   =================================== */
+@media (max-width: 600px) {
+    .grid-cell span {
+        font-size: 12px;
+    }
+    
+    .license-modal {
+        padding: 12px;
+    }
+    
+    .modal-container {
+        max-height: 90vh;
+    }
+    
+    .modal-header {
+        padding: 16px 16px;
+    }
+    
+    .modal-icon {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 10px;
+    }
+    
+    .modal-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .modal-title {
+        font-size: 17px;
+        margin-bottom: 4px;
+    }
+    
+    .modal-subtitle {
+        font-size: 12px;
+    }
+    
+    .modal-body {
+        padding: 14px 16px;
+    }
+    
+    .info-card {
+        padding: 12px;
+        margin-bottom: 10px;
+        gap: 10px;
+    }
+    
+    .info-icon {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .info-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .info-content h3 {
+        font-size: 13px;
+        margin-bottom: 2px;
+    }
+    
+    .info-content p {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+    
+    .contact-section {
+        margin-top: 14px;
+    }
+    
+    .contact-title {
+        font-size: 11px;
+        margin-bottom: 8px;
+    }
+    
+    .contact-title svg {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .contact-card {
+        padding: 14px;
+        gap: 12px;
+    }
+    
+    .contact-logo {
+        width: 44px;
+        height: 44px;
+        font-size: 16px;
+    }
+    
+    .contact-details h5 {
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+    
+    .contact-item {
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+    
+    .contact-item svg {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .modal-footer {
+        flex-direction: column;
+        padding: 12px 16px;
+        gap: 8px;
+    }
+    
+    .btn-secondary,
+    .btn-primary {
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+    
+    .btn-primary svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    .grid-cell span {
+        font-size: 10px;
+    }
+    
+    .modal-header {
+        padding: 14px 14px;
+    }
+    
+    .modal-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .modal-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .modal-title {
+        font-size: 15px;
+    }
+    
+    .modal-subtitle {
+        font-size: 11px;
+    }
+    
+    .modal-body {
+        padding: 12px 14px;
+    }
+    
+    .info-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px;
+    }
+    
+    .info-icon {
+        margin: 0 auto;
+    }
+    
+    .contact-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .contact-logo {
+        margin: 0 auto;
+    }
+    
+    .contact-item {
+        justify-content: center;
+    }
+}
